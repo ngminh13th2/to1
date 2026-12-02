@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hy Lạp – La Mã Cổ Đại</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b3a4c; --accent:#b5523b; --accent2:#d9a35b; --cream:#f6efe3; --body:#3b4048;
+  --serif:'Cormorant Garamond','Cormorant','Times New Roman',Georgia,serif;
+  --sans:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#16110d;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--cream);box-shadow:0 30px 120px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;overflow:hidden}
+.el{position:absolute;will-change:transform,opacity}
+.el .in{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform;pointer-events:none}
+.el img.in{object-fit:contain}
+.el.fig .in{filter:drop-shadow(0 22px 26px rgba(70,42,20,.28))}
+.el.card{box-shadow:0 26px 50px -12px rgba(60,35,18,.45);overflow:hidden}
+.el.card.sh2{box-shadow:0 26px 60px -14px rgba(60,35,18,.5),0 0 0 1px rgba(255,255,255,.5) inset}
+.el.card .in{object-fit:cover}
+.el.bgl .in{object-fit:fill}
+
+/* text */
+.txt{position:absolute;line-height:1.08}
+.title{font-family:var(--serif);font-weight:700;text-transform:uppercase;color:var(--ink);line-height:1.0;letter-spacing:.012em;text-shadow:0 2px 24px rgba(255,248,235,.55)}
+.title .w{display:inline-block;transform-origin:0 0;white-space:pre;will-change:transform,opacity}
+.sub{font-family:var(--sans);font-weight:500;color:#3a4350;line-height:1.35;text-shadow:0 1px 14px rgba(255,248,235,.9)}
+.list{position:absolute}
+.list .li{position:relative;padding-left:1.35em;font-size:inherit;line-height:1.42;color:var(--body);font-weight:400;margin-bottom:var(--gap)}
+.list .li::before{content:"";position:absolute;left:.1em;top:.52em;width:.34em;height:.34em;background:var(--accent);transform:rotate(45deg);box-shadow:0 0 0 .12em rgba(181,82,59,.18)}
+.cap{text-align:center;color:var(--body)}
+.cap b{display:block;font-family:var(--serif);font-weight:700;color:var(--accent);font-size:1em;line-height:1.02;letter-spacing:.02em;text-shadow:0 1px 10px rgba(255,248,235,.9)}
+.cap span{display:block;font-size:.5em;margin-top:.12em;font-weight:500;color:#4a4f58;font-size:27px}
+.card{text-align:left}
+.txt.card b{display:block;font-family:var(--serif);font-weight:700;line-height:.98;letter-spacing:.015em;margin-bottom:.22em}
+.txt.card span{display:block;font-size:32px;line-height:1.35;font-weight:500}
+.txt.card.sw{text-shadow:0 2px 18px rgba(80,25,10,.35)}
+.num{font-family:var(--serif);font-weight:700;color:var(--accent);line-height:.9;transform-origin:0 0}
+.li1{color:var(--body);line-height:1.4;font-weight:400}
+.pill{background:rgba(250,243,230,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:12px 26px;color:#3e434c;font-weight:500;box-shadow:0 8px 30px rgba(60,40,20,.18);white-space:nowrap}
+.rule{position:absolute;height:12px;display:flex;align-items:center;gap:10px}
+.rule i{display:block;height:3px;flex:1;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transform-origin:0 50%}
+.rule u{display:block;width:11px;height:11px;background:var(--accent2);transform:rotate(45deg);flex:none}
+
+/* ui */
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;mix-blend-mode:screen;opacity:.9}
+#vig{position:absolute;inset:0;pointer-events:none;z-index:19;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(60,35,15,.22) 100%)}
+#grain{position:absolute;inset:0;pointer-events:none;z-index:21;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+#sweep{position:absolute;top:-10%;bottom:-10%;left:0;width:55%;z-index:18;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 0,rgba(255,236,190,.0) 20%,rgba(255,232,180,.55) 50%,rgba(255,236,190,0) 80%,transparent 100%);mix-blend-mode:soft-light;filter:blur(6px)}
+#bar{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:50;transition:width .9s cubic-bezier(.7,0,.2,1)}
+#ui{position:fixed;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:18px;z-index:50;transition:opacity .5s;pointer-events:none}
+#ui>*{pointer-events:auto}
+#ui.hide{opacity:0}
+.btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(30,20,12,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:.25s}
+.btn:hover{background:var(--accent);transform:scale(1.08)}
+#dots{display:flex;gap:9px;padding:12px 16px;border-radius:99px;background:rgba(30,20,12,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25)}
+#dots b{width:9px;height:9px;border-radius:9px;background:rgba(255,255,255,.45);cursor:pointer;transition:.5s cubic-bezier(.7,0,.2,1)}
+#dots b.on{width:30px;background:var(--accent2)}
+#cnt{position:fixed;right:22px;bottom:24px;z-index:50;color:rgba(255,255,255,.85);font:600 13px var(--sans);letter-spacing:.15em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;color:#fff;font:500 15px var(--sans);letter-spacing:.08em;background:rgba(25,16,10,.72);padding:14px 22px;border-radius:12px;pointer-events:none;transition:opacity .8s;backdrop-filter:blur(8px)}
+@media (prefers-reduced-motion:reduce){#dust{display:none}}
+.vid{position:absolute;inset:0;background:#000}
+.vid video{width:100%;height:100%;object-fit:contain;display:block}
+.vstart{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,7,4,.55);cursor:pointer;z-index:5}
+.vstart span{font-family:var(--serif);font-weight:700;font-size:64px;color:#f6efe3;letter-spacing:.04em;padding:26px 56px;border:2px solid var(--accent2);border-radius:999px;background:rgba(30,20,12,.55)}
+body.isvid #hint{display:none}
+#stage.isvid #dust,#stage.isvid #vig,#stage.isvid #grain{opacity:0!important}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="dust" width="1920" height="1080"></canvas><div id="vig"></div><div id="grain"></div><div id="sweep"></div></div>
+<div id="bar"></div>
+<div id="ui"><button class="btn" id="prev" aria-label="Trước">‹</button><div id="dots"></div><button class="btn" id="next" aria-label="Sau">›</button></div>
+<div id="cnt"></div>
+<div id="hint">← → · Space · vuốt · cuộn chuột &nbsp;|&nbsp; F: toàn màn hình</div>
+
+<script>
+const S=[[{"t":"video","k":"intro","next":1}],[{"t": "img", "id": 0, "x": 0.0, "y": 0.0, "w": 1920.0, "h": 1080.0, "key": "bg", "bg": 1}, {"t": "img", "id": 1, "x": 0.0, "y": 0.0, "w": 343.0, "h": 743.0, "key": "col", "f": 1}, {"t": "img", "id": 2, "x": 1599.6, "y": 44.8, "w": 320.0, "h": 856.0, "f": 1}, {"t": "img", "id": 3, "x": 457.0, "y": 337.4, "w": 481.0, "h": 698.0, "f": 1}, {"t": "img", "id": 4, "x": 21.8, "y": 449.9, "w": 596.0, "h": 630.0, "key": "red", "f": 1}, {"t": "img", "id": 5, "x": 776.3, "y": 562.4, "w": 481.0, "h": 517.6, "key": "blue", "f": 1}, {"t": "img", "id": 6, "x": 1027.8, "y": 539.4, "w": 687.0, "h": 540.6, "key": "green", "f": 1}, {"t": "img", "id": 7, "x": 593.7, "y": 966.4, "w": 366.0, "h": 113.6}, {"t": "img", "id": 8, "x": 1690.3, "y": 674.9, "w": 229.7, "h": 405.0, "f": 1}, {"t": "text", "cls": "title", "html": "TƯ TƯỞNG VÀ TÔN GIÁO HY LẠP – LA MÃ CỔ ĐẠI", "x": 384.0, "y": 48.6, "w": 1056.0, "size": 84, "key": "title"}, {"t": "text", "cls": "sub", "html": "Những ý tưởng và tín ngưỡng đã định hình một di sản lâu dài.", "x": 393.6, "y": 232.2, "w": 768.0, "size": 32, "key": "sub"}, {"t": "rule", "key": "rule", "x": 393.6, "y": 205.2, "w": 110}], [{"t": "img", "id": 9, "x": 0.0, "y": 0.0, "w": 1920.0, "h": 1080.0, "key": "bg", "bg": 1}, {"t": "img", "id": 10, "x": 0.0, "y": 0.0, "w": 526.0, "h": 1080.0, "bgl": 1}, {"t": "img", "id": 15, "x": 937.0, "y": 0.0, "w": 983.0, "h": 608.0}, {"t": "img", "id": 16, "x": 1782.2, "y": 0.0, "w": 137.8, "h": 810.0, "key": "col"}, {"t": "img", "id": 11, "x": 0.0, "y": 607.1, "w": 366.0, "h": 472.9, "key": "olive", "f": 1}, {"t": "img", "id": 17, "x": 524.8, "y": 516.5, "w": 984.0, "h": 563.5, "key": "red", "f": 1}, {"t": "img", "id": 18, "x": 1302.2, "y": 607.1, "w": 344.0, "h": 472.9, "key": "blue", "f": 1}, {"t": "img", "id": 19, "x": 1461.8, "y": 562.4, "w": 458.0, "h": 517.6, "key": "green", "f": 1}, {"t": "text", "cls": "title", "html": "TRIẾT HỌC HÌNH THÀNH TRONG THẾ GIỚI CỔ ĐẠI", "x": 86.4, "y": 43.2, "w": 825.6, "size": 64, "key": "title"}, {"t": "rule", "key": "rule", "x": 90.2, "y": 221.4, "w": 110}, {"t": "list", "items": ["Hy Lạp và La Mã là những trung tâm lớn của tư tưởng phương Tây.", "Triết học phát triển qua nhiều thế kỉ và gần với đời sống xã hội.", "Các nhà tư tưởng đặt câu hỏi về tự nhiên, con người và cách sống."], "x": 96.0, "y": 270.0, "w": 768.0, "size": 33, "gap": 26}], [{"t": "img", "id": 20, "x": 0.0, "y": 0.0, "w": 1920.0, "h": 1080.0, "key": "bg", "bg": 1}, {"t": "img", "id": 21, "x": 0.0, "y": 0.0, "w": 1920.0, "h": 1080.0, "bgl": 1}, {"t": "img", "id": 25, "x": 868.1, "y": 157.2, "w": 1051.9, "h": 922.8, "key": "red", "f": 1}, {"t": "img", "id": 26, "x": 1440.0, "y": 0.0, "w": 320.0, "h": 203.0, "key": "olive", "f": 1}, {"t": "img", "id": 27, "x": 1759.2, "y": 628.9, "w": 160.8, "h": 339.0, "key": "vase", "f": 1}, {"t": "img", "id": 28, "x": 1530.7, "y": 944.6, "w": 389.0, "h": 135.0}, {"t": "text", "cls": "title", "html": "TA-LÉT VÀ CÂU HỎI VỀ TỰ NHIÊN", "x": 86.4, "y": 75.6, "w": 883.2, "size": 92, "key": "title"}, {"t": "rule", "key": "rule", "x": 90.2, "y": 351.0, "w": 110}, {"t": "list", "items": ["Ta-lét là một trong những triết gia tiêu biểu của Hy Lạp cổ đại.", "Các nhà tư tưởng thời ấy tìm cách giải thích thế giới bằng suy luận.", "Tư duy triết học mở ra cách đặt câu hỏi có hệ thống về tự nhiên."], "x": 115.2, "y": 399.6, "w": 710.4, "size": 33, "gap": 26}], [{"t": "img", "id": 29, "x": 0.0, "y": 0.0, "w": 1920.0, "h": 1080.0, "key": "bg", "bg": 1}, {"t": "img", "id": 30, "x": 44.8, "y": 179.0, "w": 596.0, "h": 654.0, "key": "cardL", "fit": "cover", "r": 20, "sh": 2}, {"t": "img", "id": 31, "x": 662.6, "y": 179.0, "w": 595.0, "h": 654.0, "key": "red", "fit": "cover", "r": 20, "sh": 2}, {"t": "img", "id": 32, "x": 1279.2, "y": 179.0, "w": 596.0, "h": 654.0, "key": "cardR", "fit": "cover", "r": 20, "sh": 2}, {"t": "text", "cls": "title", "html": "NHỮNG GƯƠNG MẶT TIÊU BIỂU", "x": 69.1, "y": 27.0, "w": 1728.0, "size": 88, "key": "title"}, {"t": "rule", "key": "rule", "x": 75.8, "y": 159.8, "w": 110}, {"t": "text", "cls": "cap", "html": "<b>HÊ-RA-CLÍT</b><span>triết gia Hy Lạp cổ đại</span>", "x": 38.4, "y": 864.0, "w": 595.2, "size": 50, "align": "center"}, {"t": "text", "cls": "cap", "html": "<b>ĐÊ-MÔ-CRÍT</b><span>triết gia Hy Lạp cổ đại</span>", "x": 672.0, "y": 864.0, "w": 595.2, "size": 50, "align": "center"}, {"t": "text", "cls": "cap", "html": "<b>XÔ-CRÁT</b><span>triết gia Hy Lạp cổ đại</span>", "x": 1286.4, "y": 864.0, "w": 595.2, "size": 50, "align": "center"}], [{"t": "img", "id": 33, "x": 0.0, "y": 1.7, "w": 1920.0, "h": 1080.0, "key": "bg", "bg": 1}, {"t": "img", "id": 34, "x": 21.8, "y": 179.0, "w": 710.0, "h": 856.0, "key": "cardL", "r": 22, "sh": 2}, {"t": "img", "id": 35, "x": 1188.5, "y": 179.0, "w": 687.0, "h": 856.0, "key": "cardR", "r": 22, "sh": 2}, {"t": "img", "id": 36, "x": 205.6, "y": 202.0, "w": 1372.0, "h": 878.0, "key": "red", "f": 1}, {"t": "text", "cls": "title", "html": "HAI KHUYNH HƯỚNG TƯ TƯỞNG", "x": 192.0, "y": 27.0, "w": 1536.0, "size": 78, "key": "title", "align": "center"}, {"t": "rule", "key": "rule", "x": 905.0, "y": 156.6, "w": 110}, {"t": "text", "cls": "card", "html": "<b>CHỦ NGHĨA<br>DUY VẬT</b><span>tìm hiểu thế giới<br>vật chất và tự nhiên</span>", "x": 76.8, "y": 216.0, "w": 480.0, "size": 54, "color": "#fff8ee", "sw": 1}, {"t": "text", "cls": "card", "html": "<b>CHỦ NGHĨA<br>DUY TÂM</b><span>nhấn mạnh vai trò<br>của tinh thần và ý niệm</span>", "x": 1267.2, "y": 216.0, "w": 576.0, "size": 54, "color": "#3a2a22"}], [{"t": "img", "id": 37, "x": 0.0, "y": 0.0, "w": 1920.0, "h": 1080.0, "key": "bg", "bg": 1}, {"t": "img", "id": 43, "x": 1027.8, "y": 944.6, "w": 642.0, "h": 135.0, "key": "ground"}, {"t": "img", "id": 41, "x": 685.6, "y": 291.5, "w": 710.0, "h": 788.0, "key": "red", "f": 1}, {"t": "img", "id": 42, "x": 1348.1, "y": 314.5, "w": 571.9, "h": 765.5, "key": "blue", "f": 1}, {"t": "text", "cls": "title", "html": "NHỮNG TÊN TUỔI VÀ TRƯỜNG PHÁI", "x": 96.0, "y": 64.8, "w": 806.4, "size": 84, "key": "title"}, {"t": "rule", "key": "rule", "x": 99.8, "y": 291.6, "w": 110}, {"t": "list", "items": ["Pla-tôn và Pi-ta-go là các triết gia tiêu biểu của Hy Lạp cổ đại.", "Tư tưởng cổ đại phát triển thành nhiều hướng và trường phái khác nhau.", "Những cuộc tranh luận góp phần mở rộng tri thức và cách nhìn về thế giới."], "x": 119.0, "y": 345.6, "w": 595.2, "size": 31, "gap": 26}], [{"t": "img", "id": 44, "x": 0.0, "y": 0.0, "w": 1920.0, "h": 1080.0, "key": "bg", "bg": 1}, {"t": "img", "id": 45, "x": 0.0, "y": 0.0, "w": 161.0, "h": 968.0, "key": "col"}, {"t": "img", "id": 54, "x": 1805.2, "y": 0.0, "w": 114.8, "h": 968.0}, {"t": "img", "id": 46, "x": 113.7, "y": 112.5, "w": 253.0, "h": 855.0, "f": 1}, {"t": "img", "id": 47, "x": 457.0, "y": 225.0, "w": 230.0, "h": 743.0, "f": 1}, {"t": "img", "id": 48, "x": 776.3, "y": 225.0, "w": 344.0, "h": 743.0, "key": "red", "f": 1}, {"t": "img", "id": 49, "x": 1256.3, "y": 291.5, "w": 162.0, "h": 676.0, "f": 1}, {"t": "img", "id": 50, "x": 1553.7, "y": 246.8, "w": 207.0, "h": 721.0, "f": 1}, {"t": "img", "id": 51, "x": 0.0, "y": 516.5, "w": 184.0, "h": 451.0, "key": "vase", "f": 1}, {"t": "img", "id": 55, "x": 1736.3, "y": 516.5, "w": 183.7, "h": 451.0, "f": 1}, {"t": "img", "id": 52, "x": 228.5, "y": 651.9, "w": 274.0, "h": 316.0, "f": 1}, {"t": "img", "id": 53, "x": 501.8, "y": 607.1, "w": 276.0, "h": 360.0, "key": "blue", "f": 1}, {"t": "img", "id": 56, "x": 1256.3, "y": 674.9, "w": 230.0, "h": 293.0, "key": "crowd", "f": 1}, {"t": "img", "id": 57, "x": 1484.8, "y": 651.9, "w": 207.0, "h": 316.0, "f": 1}, {"t": "img", "id": 58, "x": 0.0, "y": 966.4, "w": 1920.0, "h": 113.6, "key": "ground"}, {"t": "text", "cls": "title", "html": "TÔN GIÁO ĐA THẦN", "x": 288.0, "y": 16.2, "w": 1344.0, "size": 96, "key": "title", "align": "center"}, {"t": "text", "cls": "sub", "html": "Người Hy Lạp – La Mã thờ nhiều vị thần.", "x": 480.0, "y": 164.2, "w": 960.0, "size": 34, "key": "sub", "align": "center"}, {"t": "rule", "key": "rule", "x": 905.0, "y": 243.0, "w": 110}, {"t": "text", "cls": "pill", "html": "Các vị thần thường được hình dung mang dáng vẻ và tính cách con người.", "x": 384.0, "y": 977.4, "w": 1152.0, "size": 26, "align": "center"}], [{"t": "img", "id": 59, "x": 0.0, "y": 0.0, "w": 1920.0, "h": 1080.0, "key": "bg", "bg": 1}, {"t": "img", "id": 60, "x": 937.0, "y": 0.0, "w": 983.0, "h": 1080.0, "key": "scene"}, {"t": "img", "id": 61, "x": 822.2, "y": 314.5, "w": 1097.8, "h": 765.5, "key": "crowd"}, {"t": "text", "cls": "title", "html": "KI-TÔ GIÁO RA ĐỜI", "x": 76.8, "y": 64.8, "w": 960.0, "size": 92, "key": "title"}, {"t": "rule", "key": "rule", "x": 80.6, "y": 199.8, "w": 110}, {"t": "text", "cls": "num", "html": "1.", "x": 86.4, "y": 275.4, "w": 134.4, "size": 110}, {"t": "text", "cls": "li1", "html": "Ki-tô giáo hình thành vào thế kỉ I ở vùng phía đông đế quốc La Mã.", "x": 249.6, "y": 275.4, "w": 633.6, "size": 32}, {"t": "text", "cls": "num", "html": "2.", "x": 86.4, "y": 496.8, "w": 134.4, "size": 110}, {"t": "text", "cls": "li1", "html": "Sự ra đời của tôn giáo gắn với bối cảnh xã hội và những cuộc đàn áp tín đồ.", "x": 249.6, "y": 496.8, "w": 633.6, "size": 32}, {"t": "text", "cls": "num", "html": "3.", "x": 86.4, "y": 718.2, "w": 134.4, "size": 110}, {"t": "text", "cls": "li1", "html": "Giê-su, sinh tại Na-da-rét, được truyền thống Ki-tô giáo xem là người sáng lập.", "x": 249.6, "y": 718.2, "w": 576.0, "size": 32}], [{"t": "img", "id": 62, "x": 0.0, "y": -0.0, "w": 1920.0, "h": 1080.0, "key": "bg", "bg": 1}, {"t": "img", "id": 63, "x": 753.3, "y": 0.0, "w": 1166.7, "h": 1080.0, "key": "scene"}, {"t": "text", "cls": "title", "html": "KI-TÔ GIÁO TRONG ĐẾ QUỐC LA MÃ", "x": 76.8, "y": 64.8, "w": 960.0, "size": 84, "key": "title"}, {"t": "rule", "key": "rule", "x": 80.6, "y": 286.2, "w": 110}, {"t": "list", "items": ["Ban đầu, tín đồ Ki-tô giáo bị chính quyền La Mã đàn áp.", "Tôn giáo này dần lan rộng và có thêm nhiều tín đồ.", "Đến thế kỉ IV, chính quyền La Mã ngừng đàn áp và công nhận Ki-tô giáo."], "x": 115.2, "y": 345.6, "w": 614.4, "size": 33, "gap": 26}], [{"t": "img", "id": 67, "x": 0.0, "y": 0.0, "w": 1920.0, "h": 1080.0, "key": "bg", "bg": 1}, {"t": "img", "id": 68, "x": 0.0, "y": 0.0, "w": 823.0, "h": 1080.0, "key": "scene"}, {"t": "text", "cls": "title", "html": "DI SẢN CÒN TIẾP NỐI", "x": 345.6, "y": 97.2, "w": 1228.8, "size": 100, "key": "title", "align": "center"}, {"t": "text", "cls": "sub", "html": "Tư tưởng và tôn giáo Hy Lạp – La Mã để lại dấu ấn sâu sắc trong văn hóa phương Tây.", "x": 576.0, "y": 216.0, "w": 768.0, "size": 34, "key": "sub", "align": "center"}, {"t": "rule", "key": "rule", "x": 905.0, "y": 194.4, "w": 110}],[{"t":"video","k":"outro"}]];
+const IMG={"0": "assets/img/0.webp", "1": "assets/img/1.webp", "2": "assets/img/2.webp", "3": "assets/img/3.webp", "4": "assets/img/4.webp", "5": "assets/img/5.webp", "6": "assets/img/6.webp", "7": "assets/img/7.webp", "8": "assets/img/8.webp", "9": "assets/img/9.webp", "10": "assets/img/10.webp", "11": "assets/img/11.webp", "15": "assets/img/15.webp", "16": "assets/img/16.webp", "17": "assets/img/17.webp", "18": "assets/img/18.webp", "19": "assets/img/19.webp", "20": "assets/img/20.webp", "21": "assets/img/21.webp", "25": "assets/img/25.webp", "26": "assets/img/26.webp", "27": "assets/img/27.webp", "28": "assets/img/28.webp", "29": "assets/img/29.webp", "30": "assets/img/30.webp", "31": "assets/img/31.webp", "32": "assets/img/32.webp", "33": "assets/img/33.webp", "34": "assets/img/34.webp", "35": "assets/img/35.webp", "36": "assets/img/36.webp", "37": "assets/img/37.webp", "41": "assets/img/41.webp", "42": "assets/img/42.webp", "43": "assets/img/43.webp", "44": "assets/img/44.webp", "45": "assets/img/45.webp", "46": "assets/img/46.webp", "47": "assets/img/47.webp", "48": "assets/img/48.webp", "49": "assets/img/49.webp", "50": "assets/img/50.webp", "51": "assets/img/51.webp", "52": "assets/img/52.webp", "53": "assets/img/53.webp", "54": "assets/img/54.webp", "55": "assets/img/55.webp", "56": "assets/img/56.webp", "57": "assets/img/57.webp", "58": "assets/img/58.webp", "59": "assets/img/59.webp", "60": "assets/img/60.webp", "61": "assets/img/61.webp", "62": "assets/img/62.webp", "63": "assets/img/63.webp", "67": "assets/img/67.webp", "68": "assets/img/68.webp"};
+const VID={"intro": "assets/intro.mp4", "outro": "assets/outro.mp4"};const VURL={};
+async function prepVids(){for(const k in VID)VURL[k]=VID[k]}
+const W=1920,H=1080;
+const stage=document.getElementById('stage');
+const D=1500, EASE='cubic-bezier(.72,0,.16,1)', SOFT='cubic-bezier(.22,1,.36,1)';
+let cur=-1,busy=false,queued=null,scale=1;
+const live=new Set();   // elements with .in for parallax
+
+function fit(){scale=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(${-W*scale/2}px,${-H*scale/2}px) scale(${scale})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- build ---------- */
+function setBox(n,d){n.style.left=d.x+'px';n.style.top=d.y+'px';if(d.w!=null)n.style.width=d.w+'px';if(d.h!=null)n.style.height=d.h+'px'}
+function build(idx){
+  const node=document.createElement('section');node.className='slide';
+  const items=[];
+  S[idx].forEach((d,i)=>{
+    let n,kind=d.t;
+    if(kind==='video'){
+      n=document.createElement('div');n.className='vid';
+      const v=document.createElement('video');v.playsInline=true;v.preload='auto';n.appendChild(v);
+    }else if(kind==='img'){
+      n=document.createElement('div');n.className='el'+(d.f?' fig':'')+(d.r?' card':'')+(d.sh?' sh'+d.sh:'')+(d.bgl?' bgl':'');
+      setBox(n,d);if(d.r)n.style.borderRadius=d.r+'px';
+      const im=document.createElement('img');im.className='in';im.src=IMG[d.id];im.alt='';im.draggable=false;
+      if(d.fit)im.style.objectFit=d.fit;
+      n.appendChild(im);
+      const depth=d.bg?0:(d.bgl?0:(d.f?20:(d.r?12:8)));
+      n._p={im,depth,float:!!d.f,ph:Math.random()*6.28};
+      if(depth)live.add(n);
+    }else if(kind==='rule'){
+      n=document.createElement('div');n.className='rule';n.style.left=d.x+'px';n.style.top=d.y+'px';n.style.width=d.w+'px';
+      n.innerHTML='<i></i><u></u>';
+    }else if(kind==='text'){
+      n=document.createElement('div');n.className='txt '+d.cls+(d.sw?' sw':'');
+      n.style.left=d.x+'px';n.style.top=d.y+'px';n.style.width=d.w+'px';n.style.fontSize=d.size+'px';
+      if(d.align)n.style.textAlign=d.align;if(d.color)n.style.color=d.color;
+      if(d.cls==='title'){
+        n.innerHTML=d.html.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+      }else n.innerHTML=d.html;
+      if(d.cls==='card'){n.querySelectorAll('b').forEach(b=>b.style.fontSize=d.size+'px')}
+    }else if(kind==='list'){
+      n=document.createElement('div');n.className='list';n.style.left=d.x+'px';n.style.top=d.y+'px';n.style.width=d.w+'px';n.style.fontSize=d.size+'px';n.style.setProperty('--gap',d.gap+'px');
+      n.innerHTML=d.items.map(t=>`<div class="li">${t}</div>`).join('');
+    }
+    n.style.zIndex=i+1;
+    node.appendChild(n);
+    items.push({d,n,i});
+  });
+  return {node,items,idx};
+}
+
+/* ---------- helpers ---------- */
+const rectOf=d=>({left:d.x,top:d.y,width:d.w,height:d.h});
+function wr(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:(r.left-s.left)/scale,y:(r.top-s.top)/scale,h:r.height/scale}}
+const norm=s=>s.toLowerCase().replace(/[.,–\-]/g,'');
+function A(el,kf,o={}){return el.animate(kf,Object.assign({duration:D,easing:EASE,fill:'both'},o))}
+
+/* ---------- transition ---------- */
+async function go(n){
+  if(busy){queued=n;return}
+  if(n===cur||n<0||n>=S.length)return;
+  busy=true;
+  const prev=cur>=0?slides[cur]:null;
+  const next=build(n);
+  slides[n]=next;
+  stage.insertBefore(next.node,document.getElementById('dust'));
+  next.node.style.zIndex=2;if(prev)prev.node.style.zIndex=1;
+  const dir=(n>cur)?1:-1;
+  const anims=[];
+  const push=a=>{anims.push(a);return a};
+  const pk=new Map();
+  if(prev)prev.items.forEach(it=>{if(it.d.key&&!pk.has(it.d.key))pk.set(it.d.key,it)});
+  const matchedOld=new Set();
+  let order=0;
+
+  // new items
+  next.items.forEach(it=>{
+    const {d,n:el}=it;
+    if(d.t==='video'){push(A(el,[{opacity:0},{opacity:1}],{duration:D*.6}));playVid(el,d);return}
+    const isTitle=d.t==='text'&&d.cls==='title';
+    const old=d.key&&pk.get(d.key);
+    // ---- titles: word morph
+    if(isTitle){
+      const ws=[...el.querySelectorAll('.w')];
+      if(old&&old.d.t==='text'&&old.d.cls==='title'){
+        matchedOld.add(old);
+        const ow=[...old.n.querySelectorAll('.w')];
+        const used=new Set();
+        const os=old.d.size/d.size;
+        ws.forEach((w,wi)=>{
+          const t=norm(w.textContent);let m=-1;
+          for(let k=0;k<ow.length;k++){if(!used.has(k)&&norm(ow[k].textContent)===t){m=k;break}}
+          if(m>=0){
+            used.add(m);
+            const a=wr(ow[m]),b=wr(w);
+            ow[m].style.visibility='hidden';
+            push(A(w,[{transform:`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${os})`},{transform:'translate(0,0) scale(1)'}],{duration:D*1.05,easing:EASE}));
+          }else{
+            push(A(w,[{opacity:0,transform:'translateY(46px) scale(.96)',filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:D*.8,delay:420+wi*55,easing:SOFT}));
+          }
+        });
+        ow.forEach((w,k)=>{if(!used.has(k))push(A(w,[{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:`translateY(${-34*dir}px)`,filter:'blur(8px)'}],{duration:D*.5,easing:'ease-in'}))});
+      }else{
+        ws.forEach((w,wi)=>push(A(w,[{opacity:0,transform:`translateY(${60*dir}px) rotate(${2*dir}deg)`,filter:'blur(12px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:D*.9,delay:380+wi*70,easing:SOFT})));
+      }
+      return;
+    }
+    // ---- backgrounds
+    if(d.bg){
+      push(A(el,[{opacity:0,transform:`scale(1.12) translateX(${30*dir}px)`},{opacity:1,transform:'scale(1)'}],{duration:D*1.1}));
+      return;
+    }
+    if(d.bgl){
+      push(A(el,[{opacity:0},{opacity:1}],{duration:D,delay:200}));return;
+    }
+    // ---- matched images: shape morph
+    if(old&&old.d.t==='img'&&d.t==='img'){
+      matchedOld.add(old);
+      old.n.style.visibility='hidden';
+      const o=old.d, nn=d;
+      const ghost=old.n.cloneNode(true);ghost.style.visibility='visible';ghost.style.zIndex=el.style.zIndex;ghost.style.pointerEvents='none';
+      ghost.style.left=o.x+'px';ghost.style.top=o.y+'px';ghost.style.width=o.w+'px';ghost.style.height=o.h+'px';
+      el.parentNode.insertBefore(ghost,el);
+      ghost._p=null;
+      const fromR={left:o.x+'px',top:o.y+'px',width:o.w+'px',height:o.h+'px',borderRadius:(o.r||0)+'px'};
+      const toR={left:nn.x+'px',top:nn.y+'px',width:nn.w+'px',height:nn.h+'px',borderRadius:(nn.r||0)+'px'};
+      push(A(ghost,[fromR,toR],{}));
+      push(A(ghost,[{opacity:1},{opacity:1,offset:.35},{opacity:0}],{easing:'linear',duration:D}));
+      push(A(el,[fromR,toR],{}));
+      push(A(el,[{opacity:0},{opacity:0,offset:.15},{opacity:1}],{easing:'linear',duration:D}));
+      setTimeout(()=>ghost.remove(),D+80);
+      return;
+    }
+    // ---- brand-new items
+    const k=order++;
+    if(d.t==='rule'){
+      if(old&&old.d.t==='rule'){
+        matchedOld.add(old);old.n.style.visibility='hidden';
+        push(A(el,[{left:old.d.x+'px',top:old.d.y+'px',width:old.d.w+'px'},{left:d.x+'px',top:d.y+'px',width:d.w+'px'}]));
+        push(A(el,[{opacity:0},{opacity:1,offset:.01},{opacity:1}],{duration:D}));
+      }else{
+        push(A(el,[{opacity:0},{opacity:1}],{delay:700,duration:600}));
+        push(A(el.querySelector('i'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{delay:700,duration:D*.8,easing:SOFT}));
+      }
+      return;
+    }
+    if(d.t==='img'){
+      const side=(d.x+d.w/2<W/2)?-1:1;
+      push(A(el,[{opacity:0,transform:`translate(${side*90}px,${70}px) scale(.93)`,filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{delay:240+k*85,duration:D*.95,easing:SOFT}));
+      return;
+    }
+    // text / list / pill / num
+    const targets=d.t==='list'?[...el.children]:[el];
+    targets.forEach((t,j)=>push(A(t,[{opacity:0,transform:`translateY(${34}px)`,filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{delay:640+k*60+j*150,duration:D*.8,easing:SOFT})));
+  });
+
+  // old items leaving
+  if(prev){
+    prev.items.forEach(it=>{
+      if(matchedOld.has(it))return;
+      const d=it.d,el=it.n;
+      if(d.bg||d.bgl)return;
+      if(d.t==='video'){push(A(el,[{opacity:1},{opacity:0}],{duration:D*.5}));return}
+      if(d.t==='text'&&d.cls==='title'){push(A(el,[{opacity:1},{opacity:0}],{duration:D*.45}));return}
+      if(d.t==='img'){
+        const side=(d.x+d.w/2<W/2)?-1:1;
+        push(A(el,[{opacity:1,transform:'none'},{opacity:0,transform:`translate(${side*60}px,${-20}px) scale(1.05)`,filter:'blur(8px)'}],{duration:D*.6,easing:'ease-in'}));
+      }else{
+        push(A(el,[{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:`translateY(${-26}px)`,filter:'blur(6px)'}],{duration:D*.5,easing:'ease-in'}));
+      }
+    });
+  }
+  // light sweep
+  const sw=document.getElementById('sweep');
+  A(sw,[{transform:`translateX(${dir>0?-60:190}%)`,opacity:0},{opacity:1,offset:.4},{transform:`translateX(${dir>0?190:-60}%)`,opacity:0}],{duration:D*1.1,easing:'ease-in-out'});
+
+  // hide new-item initial flash: set opacity 0 until animations start is handled by fill 'both' + delay
+  updateUI(n);
+  cur=n;
+  await new Promise(r=>setTimeout(r,D+700));
+  anims.forEach(a=>{try{a.cancel()}catch(e){}});
+  if(prev){prev.node.remove();prev.items.forEach(it=>live.delete(it.n));delete slides[prev.idx]}
+  next.node.style.zIndex=1;
+  busy=false;
+  if(queued!=null){const q=queued;queued=null;go(q)}
+}
+const slides={};
+function playVid(el,d){
+  const v=el.querySelector('video');v.src=VURL[d.k];v.currentTime=0;v.muted=false;
+  if(d.next)v.addEventListener('ended',()=>{if(slides[cur]&&slides[cur].node===el.parentNode)go(cur+1)});
+  const p=v.play();
+  if(p&&p.catch)p.catch(()=>{
+    const o=document.createElement('div');o.className='vstart';o.innerHTML='<span>▶ Nhấn để bắt đầu</span>';
+    o.addEventListener('click',e=>{e.stopPropagation();o.remove();v.currentTime=0;v.play()});
+    el.appendChild(o);
+  });
+}
+
+/* ---------- ui ---------- */
+const dots=document.getElementById('dots');
+S.forEach((_,i)=>{const b=document.createElement('b');b.onclick=()=>go(i);dots.appendChild(b)});
+function updateUI(n){
+  stage.classList.toggle('isvid',S[n].length===1&&S[n][0].t==='video');document.body.classList.toggle('isvid',S[n].length===1&&S[n][0].t==='video');
+  [...dots.children].forEach((b,i)=>b.classList.toggle('on',i===n));
+  document.getElementById('bar').style.width=((n+1)/S.length*100)+'%';
+  document.getElementById('cnt').textContent=String(n+1).padStart(2,'0')+' / '+String(S.length).padStart(2,'0');
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+});
+let wheelT=0;
+addEventListener('wheel',e=>{const t=Date.now();if(t-wheelT<900||Math.abs(e.deltaY)<20)return;wheelT=t;go(cur+(e.deltaY>0?1:-1))},{passive:true});
+let tx=null,ty=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1));tx=null},{passive:true});
+stage.addEventListener('click',e=>{const r=stage.getBoundingClientRect();go(cur+((e.clientX-r.left)/r.width>.25?1:-1))});
+let idle;const ui=document.getElementById('ui');
+function wake(){ui.classList.remove('hide');clearTimeout(idle);idle=setTimeout(()=>ui.classList.add('hide'),3200)}
+addEventListener('mousemove',wake);wake();
+setTimeout(()=>{document.getElementById('hint').style.opacity=0},4200);
+
+/* ---------- parallax + idle float ---------- */
+let mx=0,my=0,tmx=0,tmy=0;
+addEventListener('mousemove',e=>{tmx=(e.clientX/innerWidth-.5)*2;tmy=(e.clientY/innerHeight-.5)*2});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tmx=Math.max(-1,Math.min(1,e.gamma/30));tmy=Math.max(-1,Math.min(1,(e.beta-45)/30))});
+function loop(t){
+  mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+  live.forEach(n=>{
+    const p=n._p;if(!p||!n.isConnected)return;
+    const fy=p.float?Math.sin(t*.0011+p.ph)*4:0;
+    const fx=p.float?Math.cos(t*.0008+p.ph)*2:0;
+    p.im.style.transform=`translate3d(${(-mx*p.depth+fx).toFixed(2)}px,${(-my*p.depth*.6+fy).toFixed(2)}px,0)`;
+  });
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- golden dust ---------- */
+(function(){
+  const c=document.getElementById('dust'),x=c.getContext('2d');
+  const P=Array.from({length:46},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,vx:(Math.random()-.3)*.25,vy:-Math.random()*.35-.08,a:Math.random()*6.28,s:Math.random()*.02+.006}));
+  function f(){x.clearRect(0,0,W,H);
+    for(const p of P){p.x+=p.vx+Math.sin(p.a)*.25;p.y+=p.vy;p.a+=p.s;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}if(p.x>W+10)p.x=-10;
+      const al=.25+.35*Math.abs(Math.sin(p.a*2));
+      const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,226,150,${al})`);g.addColorStop(1,'rgba(255,226,150,0)');
+      x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.283);x.fill()}
+    requestAnimationFrame(f)}
+  f();
+})();
+
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(prepVids).then(()=>go(0));
+</script>
+</body>
+</html>
